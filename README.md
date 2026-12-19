@@ -1,43 +1,41 @@
-# Hanami: The Lantern Line
+# Hanami · The Lantern Line
 
-Ride the express from Hanami’s cherry-lined streets through a mountain gorge. As the valley opens up, the skyline of Aoi Bay comes into view. The whole trip takes about 40 seconds, with no cuts or loading screens.
+[Play Hanami at g10tech.me](https://g10tech.me/)
 
-**Two cities · 34 viewpoints · One offline HTML file**
+Walk beneath flowering plum trees, follow a villager through the market, or ride the express through the mountains from Hanami to Aoi Bay. The entire game runs in a single HTML file.
 
-## Screenshots
+![Hoshisawa and Mount Fuji at dusk](docs/images/fuji-after.jpg)
 
-[![Hanami at dusk: the pagoda behind a canopy of cherry blossoms, with Mount Fuji in the distance](./docs/images/lantern-line-dusk.png)](./docs/images/lantern-line-dusk.png)
+## Start exploring
 
-| Aoi Bay | Festival night |
+Open the link above in a browser with WebGL 2. For offline play, download [index.html](https://raw.githubusercontent.com/GhostOfTahiti/hanami-lantern-line/main/index.html) and open it locally.
+
+| Control | Action |
 | --- | --- |
-| [![Aoi Bay skyline and the railway across the waterfront](./docs/images/aoi-bay.png)](./docs/images/aoi-bay.png) | [![Fireworks and floating lanterns over Hanami’s harbor](./docs/images/festival-night.png)](./docs/images/festival-night.png) |
+| Enter | Enter the world on foot |
+| U | Cycle through UI, Free look and Drag |
+| Esc | Return the mouse to UI mode or leave the current view |
+| W A S D | Move on foot or in flight |
+| Shift / Space | Run / jump on foot |
+| J / L | Fly / walk |
+| Q / E | Descend / climb in flight |
+| M | Open the map and choose a destination |
+| N | Explore valleys and residents |
+| O | Open the lantern almanac |
+| Z | Adjust mouse sensitivity, travel speed, time and weather |
+| 1 / 2 / 3 | Day / dusk / night |
+| 4 | Change season |
 
-## Open the city
+The cursor starts in UI mode. Press **U** once to turn by moving the mouse. Press **U** again to turn only while holding the left mouse button. A third press returns to UI mode.
 
-1. Open [`index.html`](./index.html) on GitHub and click **Download raw file**.
-2. Open the downloaded file in Chrome with WebGL 2 enabled.
-3. Select **Express** to start the ride.
+Click a person to see through their eyes. Press **R** to face forward or **8** to switch to chase view. Look for **Hoshisawa · Fuji overlook** in the Valleys menu on the default planting.
 
-The file includes the renderer and all scene assets. No installation, local server, or internet connection is needed after download.
+## Along the line
 
-## Explore
+![The Lantern Line at dusk](docs/images/lantern-line-dusk.png)
 
-| Choose | What to look for |
-| --- | --- |
-| **Atlas → Entire route** | Both cities and the rail line threading through the gorge. |
-| **Garden** | The five-tier pagoda above the cherry canopy. Switch from day to dusk to see the lanterns light up. |
-| **Festival** | The waterfront at night. |
+![Aoi Bay](docs/images/aoi-bay.png)
 
-Drag to orbit, right-drag to pan, and scroll to zoom. Double-click a spot to move closer.
+![Festival night](docs/images/festival-night.png)
 
-## Under the hood
-
-The default world contains **1,542,340 voxels**. Hanami spans 420 × 420 blocks across 16 quarters, with all 719,787 voxels from the original *Hanami City* scene preserved in place.
-
-The Three.js renderer supports merged and instanced geometry, 4× MSAA on compatible hardware, ACES filmic tone mapping, and sRGB output. Save a PNG of the current view or export the 3D scene as Three.js JSON. The full JSON export is about **89 MB** and can be opened with `THREE.ObjectLoader`.
-
-## Credits
-
-Built on the original *Hanami City — Sakura Pagoda Garden* scene. The railway and festival drew inspiration from the [Kurobe Gorge Railway](https://www.kurotetu.co.jp/en/route_guide/) and [Nagaoka Fireworks Festival](https://nagaokamatsuri.com/).
-
-The bundled Three.js library and add-ons retain their MIT license notice in `index.html`.
+See [third-party notices](THIRD_PARTY_NOTICES.md) for Three.js and fox model credits.
