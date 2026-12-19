@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' data:; connect-src 'none'; img-src data: blob:; font-src data:; base-uri 'none'; object-src 'none'; form-action 'none'">
-<title>Hanami · The Lantern Line</title>
+<title>Sakuramori</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{color-scheme:dark;--ink:#241d2d;--ivory:#fff3db;--coral:#ffae87;--shade:rgba(25,21,38,.86);--edge:rgba(255,234,216,.19);--pad:clamp(14px,2.3vw,32px)}
@@ -165,7 +165,8 @@ button svg,.glyph{width:18px;height:18px;display:block;flex:none;fill:none;strok
 }
 @media(max-width:679px) and (max-height:510px){.exploring #stops{display:none}#travelling{bottom:8px}#panel.exploring #thumbs{bottom:60px}}
 
-#countryButton{position:absolute;top:calc(var(--pad) + 59px);left:calc(var(--pad) + 181px);min-height:37px;padding:6px 13px;font-size:12px;gap:6px;z-index:3}
+.exploreRow{display:flex;align-items:center;gap:10px}
+#countryButton{min-height:37px;padding:6px 13px;font-size:12px;gap:6px;z-index:3}
 #countryButton svg{color:#ffd19b}
 #localSign{max-width:132px;overflow:hidden;text-overflow:ellipsis}
 #portrait{position:absolute;top:calc(var(--pad) + 108px);left:var(--pad);padding:12px 15px 15px;width:min(257px,calc(100vw - 24px));border-radius:18px;display:block;background:#21192ae8;z-index:2}
@@ -203,7 +204,7 @@ button svg,.glyph{width:18px;height:18px;display:block;flex:none;fill:none;strok
 .mouselook #travelling{bottom:20px;opacity:.66}
 #fieldKit:has(#expedition:not([hidden])) ~ #portrait{display:none}
 @media(max-width:679px){
- #countryButton{top:61px;left:190px;padding:6px 10px}
+ #countryButton{padding:6px 10px}
  #localSign{max-width:calc(100vw - 250px)}
  #portrait{top:106px;padding:9px 13px;width:216px}
  #portrait strong{font-size:20px}#portrait p{font-size:11px}
@@ -211,7 +212,7 @@ button svg,.glyph{width:18px;height:18px;display:block;flex:none;fill:none;strok
  .landGrid b{font-size:17px}.guideTabs button{font-size:11px;padding:0 3px}
  #directory h2{font-size:24px}
 }
-@media(max-height:515px){#portrait{top:100px;max-width:205px;padding:5px 10px}#homeName,#upNext{display:none}#countryButton{top:57px}}
+@media(max-height:515px){#portrait{top:100px;max-width:205px;padding:5px 10px}#homeName,#upNext{display:none}}
 
 #journalButton{position:absolute;right:var(--pad);top:calc(var(--pad) + 59px);padding:5px 14px 5px 6px;gap:8px;z-index:2;text-align:left}
 #journalButton i{font:19px Georgia,serif;display:grid;place-items:center;border-radius:50%;width:31px;height:31px;background:#ffb1b5;color:#362739}
@@ -264,7 +265,7 @@ button svg,.glyph{width:18px;height:18px;display:block;flex:none;fill:none;strok
 #panel:has(#thread:not([hidden])) #portrait{max-width:calc(100% - 281px)}
 @media(max-width:679px){
  #journalButton{top:61px;padding:3px}#journalButton span{display:none}
- #countryButton{left:181px}#localSign{max-width:calc(100vw - 289px)}
+ #localSign{max-width:calc(100vw - 289px)}
  #yearBook{padding:16px 14px}#yearBook h2{font-size:25px}
  #yearBook [data-month]{min-height:100px;padding:7px 5px}#yearBook [data-month] b{font-size:15px}
  #yearBook .setting{padding:11px 0}#yearBook .setting button{padding:0 8px}
@@ -276,7 +277,8 @@ button svg,.glyph{width:18px;height:18px;display:block;flex:none;fill:none;strok
  #lanternArt div{width:74%}#lanternArt{padding:14px}
  #panel:has(#expedition:not([hidden])) #thread{display:none}
 }
-@media(max-width:395px){#explore{padding:6px 8px;gap:5px}#countryButton{left:158px;padding:6px 8px}#localSign{max-width:calc(100vw - 255px)}#yearBook [data-month] small{font-size:9px}#yearBook nav{gap:16px}}
+@media(max-width:355px){#explore svg:first-child{display:none}}
+@media(max-width:395px){#explore{padding:6px 8px;gap:5px}.exploreRow{gap:5px}#countryButton{padding:6px 8px}#localSign{max-width:calc(100vw - 255px)}#yearBook [data-month] small{font-size:9px}#yearBook nav{gap:16px}}
 @media(max-height:510px){#journalButton{top:57px}#thread{top:100px;padding:8px 11px}#thread strong{font-size:17px}#thread p{margin:3px 0 6px;font-size:11px}}
 
 #routeButtons,#itinerary{display:flex;align-items:center;gap:6px;margin-top:7px;overflow:auto;scrollbar-width:thin}
@@ -428,9 +430,9 @@ THE SOFTWARE.
 </script>
 </head>
 <body>
-<div id="loading" role="status"><i class="seal">桜</i><b>Hanami</b><small>The Lantern Line</small></div>
+<div id="loading" role="status"><i class="seal">桜</i><b>Sakuramori</b></div>
 <div id="panel">
-<button id="brand" aria-label="Return to the pagoda vista" title="Pagoda vista · V"><i class="seal">桜</i><span class="brandText"><b>Hanami</b><small>The Lantern Line</small></span></button>
+<button id="brand" aria-label="Return to the pagoda vista" title="Pagoda vista · V"><i class="seal">桜</i><span class="brandText"><b>Sakuramori</b></span></button>
 <div id="bar"><div id="modes" class="glass" role="group" aria-label="Time of day">
 <button data-mode="day" title="Day · 1" aria-label="Day"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg><span>Day</span></button>
 <button data-mode="sunset" title="Dusk · 2" aria-label="Dusk"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 16h20M6 16a6 6 0 0 1 12 0M12 4v2M2 10l2 1m18-1-2 1M5 6l2 2m12-2-2 2M5 19h14"/></svg><span>Dusk</span></button>
@@ -439,12 +441,17 @@ THE SOFTWARE.
 <button id="pauseBtn" title="Pause motion · Space" aria-label="Pause motion"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
 <button id="menu" title="Scene controls &amp; export" aria-label="Scene controls &amp; export" aria-controls="tools" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h5m4 0h9M3 17h10m4 0h4M12 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0m5 10a2 2 0 1 1-4 0 2 2 0 1 1 4 0"/></svg></button></div></div>
 <div id="fieldKit">
+<div class="exploreRow">
 <button class="glass" id="explore" aria-controls="expedition" aria-expanded="false" title="Explore · Z">
 <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M16.6 7.4 13.4 13.4 7.4 16.6 10.6 10.6Z"/><path d="m10.6 10.6 2.8 2.8"/></svg>
 <span id="travelLabel">Explore</span><span id="lookState" title="U cycles UI, Free look and Drag" aria-live="polite">U · UI</span><span id="hourFace">18:00</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
 </button>
+<button class="glass" id="countryButton" title="Valleys and residents · N">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 19 10 5l4.5 8 2.5-4 5 10zM7 10l3 2 2-2M5 22h14"/><circle cx="18.5" cy="4.7" r="2.2"/></svg>
+<span id="localSign">Valleys</span></button>
+</div>
 <section class="glass" id="expedition" aria-label="Exploration controls" hidden>
-<div class="fieldRow"><h2>Explore Hanami</h2><button id="closeExplore" aria-label="Close exploration controls">×</button></div>
+<div class="fieldRow"><h2>Explore Sakuramori</h2><button id="closeExplore" aria-label="Close exploration controls">×</button></div>
 <div class="fieldOptions" role="group" aria-label="Camera">
 <button data-travel="orbit">Orbit</button><button data-travel="fly" title="Free flight · J">Fly</button><button data-travel="walk" title="Street level · L">Walk</button>
 </div>
@@ -480,9 +487,7 @@ THE SOFTWARE.
 <div id="levels"><button class="glass" data-lift="1" aria-label="Fly higher">↑</button><button class="glass" data-lift="-1" aria-label="Fly lower">↓</button></div>
 </div>
 
-<button class="glass" id="countryButton" title="Valleys and residents · N">
-<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 19 10 5l4.5 8 2.5-4 5 10zM7 10l3 2 2-2M5 22h14"/><circle cx="18.5" cy="4.7" r="2.2"/></svg>
-<span id="localSign">Valleys</span></button>
+
 <article id="portrait" class="glass" hidden>
 <div><small id="occupation"></small><button id="remember" aria-label="Remember resident" title="Remember resident">☆</button></div>
 <strong id="residentName"></strong>
@@ -492,7 +497,7 @@ THE SOFTWARE.
 </article>
 <div id="reticle" hidden></div>
 <dialog id="directory" aria-labelledby="fieldTitle">
-<header><div><small>HANAMI　 /　 旅の手帳</small><h2 id="fieldTitle">Valleys &amp; people</h2></div><button id="closeDirectory" aria-label="Close field guide">×</button></header>
+<header><div><small>SAKURAMORI　 /　 旅の手帳</small><h2 id="fieldTitle">Valleys &amp; people</h2></div><button id="closeDirectory" aria-label="Close field guide">×</button></header>
 <div class="guideTabs"><button data-book="lands">Valleys</button><button data-book="people">Residents</button><button data-book="saved">Remembered</button></div>
 <div id="guideBody"></div>
 <footer id="guideStatus"></footer>
@@ -507,7 +512,7 @@ THE SOFTWARE.
   <div><button id="threadAction"></button><button id="threadMap" title="Show the current destination">Find</button></div>
 </aside>
 <dialog id="yearBook" aria-labelledby="yearTitle">
-  <header><div><small>HANAMI　 /　 花暦</small><h2 id="yearTitle">The lantern almanac</h2></div>
+  <header><div><small>SAKURAMORI　 /　 花暦</small><h2 id="yearTitle">The lantern almanac</h2></div>
   <button id="closeYear" aria-label="Close almanac">×</button></header>
   <nav aria-label="Almanac sections"><button data-leaf="year">Seasons</button><button data-leaf="tales">Stories</button><button data-leaf="seals">Stamps</button></nav>
   <section id="yearPage">
@@ -519,11 +524,11 @@ THE SOFTWARE.
     </div>
     <div class="setting"><div><b id="yearDate"></b><p>Advance one season each midnight</p></div><button id="yearCycle">Run year</button></div>
     <div class="setting"><div><b>Miniature finish</b><p>Switch in place · Distant seams fade</p></div><div class="switchPair"><button id="classic">Voxel</button><button id="glaze">Glaze</button><button id="mini">Brick</button></div></div>
-    <div class="setting"><div><b>Listen to Hanami</b><p>Weather, birds, trains, bells and drums</p></div><button id="hear">Sound off</button></div>
+    <div class="setting"><div><b>Listen to Sakuramori</b><p>Weather, birds, trains, bells and drums</p></div><button id="hear">Sound off</button></div>
     <div class="yearActions"><button id="sceneTrip">Visit seasonal scene</button><button id="seeYear">Back to world</button></div>
   </section>
   <section id="talesPage" hidden>
-    <article id="lanternArt"><canvas></canvas><div><small>THE LANTERN LINE　 /　 01</small><h3>Blue Heron</h3><p>From the snowy village of Yukidani to a florist’s hands at dusk.</p><button id="beginThread">Follow the lantern</button></div></article>
+    <article id="lanternArt"><canvas></canvas><div><small>SAKURAMORI　 /　 01</small><h3>Blue Heron</h3><p>From the snowy village of Yukidani to a florist’s hands at dusk.</p><button id="beginThread">Follow the lantern</button></div></article>
     <div class="setting"><div><b id="errandTitle">Village deliveries</b><p id="errandHelp"></p></div><button id="errandGo">Meet someone</button></div>
     <div class="setting"><div><b>Open workshops</b><p>Step through the hanging curtains in any settled valley.</p></div><button id="tryHouse">Visit one</button></div>
     <div class="setting"><div><b>Ride with a view</b><p>Switch between a passenger view and a chase.</p></div><button id="tryRide">Board a ride</button></div>
@@ -562,7 +567,7 @@ THE SOFTWARE.
   <button id="roamJump" class="glass" aria-label="Jump">↑</button>
 </div>
 <dialog id="trailMap" aria-labelledby="trailTitle">
-  <header><div><small>HANAMI　 /　 旅の地図</small><h2 id="trailTitle">World map</h2></div>
+  <header><div><small>SAKURAMORI　 /　 旅の地図</small><h2 id="trailTitle">World map</h2></div>
     <div id="mapTools"><button id="mapHere" title="Centre on your position">Here</button><button id="zoomOut" aria-label="Zoom out">−</button><button id="zoomIn" aria-label="Zoom in">+</button><button id="mapExit" aria-label="Close map">×</button></div>
   </header>
   <section><div id="mapSheet"><canvas id="plot" aria-label="Drag to pan, scroll to zoom, click to pin a location"></canvas></div>
@@ -574,7 +579,7 @@ THE SOFTWARE.
 <nav id="stops" class="glass" aria-label="Destinations">
 <button data-view="vista" title="Pagoda & Fuji · V"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 19h20L14 6 9 13 7 10zM10.5 11l2 1.5 1.5-2 2 2 1.5-1M7 6a2 2 0 1 1-4 0 2 2 0 1 1 4 0"/></svg><span>Vista</span></button>
 <button id="atlasOpen" title="Explore the atlas · B" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2zm6-2v16m6-14v16"/></svg><span>Atlas</span></button>
-<button data-view="capital" title="Hanami and the east bank"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 20V9h6v11M9 20V4h7v16M16 20V12h5v8M2 20h20M6 12v1m0 3v1M12 7h1m-1 4h1m-1 4h1m6 0v1"/></svg><span>City</span></button>
+<button data-view="capital" title="Sakuramori and the east bank"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 20V9h6v11M9 20V4h7v16M16 20V12h5v8M2 20h20M6 12v1m0 3v1M12 7h1m-1 4h1m-1 4h1m6 0v1"/></svg><span>City</span></button>
 <button data-view="garden" title="Sakura garden · G"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 1v3M5 8q4 0 7-4 3 4 7 4ZM4 13q4 0 8-4 4 4 8 4ZM2 18q5 0 10-4 5 4 10 4ZM7 18v3m10-3v3m-5-2v2M4 21h16"/></svg><span>Garden</span></button>
 <button data-view="castle" title="Heron Castle · C"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 21h20M5 21l1-5h12l1 5M7 16v-5m10 5v-5M4 11h16l-4-3H8zM8 8V5h8v3M6 5l6-3 6 3M10 13v1m4-1v1M11 19v2"/></svg><span>Castle</span></button>
 <button data-view="market" title="Lantern market · M"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0L18 5H6zM3 11h18M9 11l1-6m5 6-1-6M5 14v6h14v-6M9 20v-4h6v4"/></svg><span>Market</span></button>
@@ -586,7 +591,7 @@ THE SOFTWARE.
 <button id="railBtn" title="Aoi Bay express · X"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 16V6q0-4 7-4t7 4v10q0 2-2 2H7q-2 0-2-2zM5 11h14M12 5v6M8 15h1m6 0h1M8 18l-3 4m11-4 3 4M7 20h10"/></svg><span>Express</span></button></nav>
 <section id="atlas" role="dialog" aria-modal="true" aria-label="Atlas" hidden>
 <div class="atlasCard glass">
-<header><h2>City atlas</h2><span>Hanami <b>↗</b> Aoi Bay</span><button id="atlasClose" aria-label="Close atlas">×</button></header>
+<header><h2>City atlas</h2><span>Sakuramori <b>↗</b> Aoi Bay</span><button id="atlasClose" aria-label="Close atlas">×</button></header>
 <section id="personal" aria-label="My viewpoints">
 <div class="fieldRow"><h3>My viewpoints</h3><button id="capture">＋ Save this view</button></div>
 <form id="namePlace" hidden>
@@ -601,13 +606,13 @@ THE SOFTWARE.
 <button id="valleyAtlas">Valleys &amp; residents · N</button>
 <div class="atlasPages">
 <div class="capitalMap">
-<div class="micro"><strong>HANAMI</strong> · 16 ORIGINAL QUARTERS <i>↑ N</i></div>
+<div class="micro"><strong>SAKURAMORI</strong> · 16 ORIGINAL QUARTERS <i>↑ N</i></div>
 <div id="topo"><button data-map="snow" ><span>Shirakawa</span></button><button data-map="ridge" ><span>Kiri Ridge</span></button><button data-map="mirror" ><span>Gold Hall</span></button><button data-map="tea" ><span>Mills</span></button><button data-map="torii" ><span>Torii Way</span></button><button data-map="garden" class="old"><span>Garden</span></button><button data-map="castle" class="old"><span>Castle</span></button><button data-map="neon" ><span>Neon Row</span></button><button data-map="kabuki" ><span>Kabuki</span></button><button data-map="market" class="old"><span>Market</span></button><button data-map="harbor" class="old"><span>Harbor</span></button><button data-map="train" ><span>Rail Town</span></button><button data-map="farms" ><span>Tea Hills</span></button><button data-map="shrine" ><span>Tide Gate</span></button><button data-map="beacon" ><span>Light Isle</span></button><button data-map="fair" ><span>Skywheel</span></button></div>
 </div>
 <div class="sideMap">
 <div class="micro"><strong>BEYOND THE GARDEN</strong></div>
 <div id="skyline" title="Aoi Bay station"><button data-map="skyport"><span>Aoi Bay</span></button></div>
-<div class="quick"><button data-map="country">Entire route</button><button data-map="capital">Hanami</button><button data-map="city">Old Town</button><button data-map="arcade">Fish Street</button><button data-map="station">Terminus</button><button data-map="gorge">Gorge</button><button data-map="starscope">Observatory</button><button data-map="springs">Hot springs</button><button data-map="kiln" class="annex" title="Kiln Lane · Hanami East">Kiln Lane · East bank</button></div>
+<div class="quick"><button data-map="country">Entire route</button><button data-map="capital">Sakuramori</button><button data-map="city">Old Town</button><button data-map="arcade">Fish Street</button><button data-map="station">Terminus</button><button data-map="gorge">Gorge</button><button data-map="starscope">Observatory</button><button data-map="springs">Hot springs</button><button data-map="kiln" class="annex" title="Kiln Lane · Sakuramori East">Kiln Lane · East bank</button></div>
 <button id="railPass"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 16V6q0-4 7-4t7 4v10q0 2-2 2H7q-2 0-2-2zM5 11h14M12 5v6M8 15h1m6 0h1M8 18l-3 4m11-4 3 4M7 20h10"/></svg> <span>Ride the express <b>40 s</b></span></button>
 </div>
 </div>
@@ -620,7 +625,7 @@ THE SOFTWARE.
 </div>
 </section>
 <div id="commonsStatus" class="glass" hidden><b>EASTWARD</b><span id="commonsPhase" role="status"></span><button id="commonsStop" aria-label="Stop Eastward Tour">×</button></div>
-<div id="railStatus" class="glass" hidden><span id="railPhase">Hanami</span><div><i id="progress"></i></div><span>Aoi Bay</span><button id="stopRail" aria-label="End ride">×</button></div>
+<div id="railStatus" class="glass" hidden><span id="railPhase">Sakuramori</span><div><i id="progress"></i></div><span>Aoi Bay</span><button id="stopRail" aria-label="End ride">×</button></div>
 <aside id="tools" class="glass" aria-label="Scene controls" hidden>
 <h2>Scene controls</h2>
 <div class="tag">Motion</div>
@@ -2364,7 +2369,7 @@ function marketDistrict(brush=null){
   }
 }
 
-/* ---------- Hanami • the old port, from the customs house to the tide pools ---------- */
+/* ---------- Sakuramori • the old port, from the customs house to the tide pools ---------- */
 function harborDistrict({set,glow,parts}=originalBrush){
   const B=BASE, L=WL, ink=0x292527, umber=0x4e3021, cedar=0x824229, ochre=0xac743e,
     red=0xc0392b, lacquer=0xa72c21, gold=0xe0b84a, ivory=0xf1e6cc, indigo=0x315773,
@@ -3047,7 +3052,7 @@ function setMesh(m){
 function snapshot(){
   ensureInstanceLayers();
   const out=new THREE.Scene();
-  out.name='Hanami · The Lantern Line';
+  out.name='Sakuramori';
   out.background=S.bottom.clone();out.fog=scene.fog.clone();
   out.userData={seed:activeSeed,voxelCount,mode:lightMode,view:manual?'free':stopName,
     eye:camera.position.toArray(),focus:controls.target.toArray(),time,units:'one block',up:'Y',
@@ -3165,7 +3170,7 @@ function staticLayers(){
   const solid=tiledSurface(V,free,occ,true,solidMat,0);
   const gl=tiledSurface(G,free,null,false,glowMat,1);
   const wa=tiledSurface(W,k=>read(k)===0,null,false,waterMat,-1);
-  solid.name='Hanami · terrain';gl.name='Windows';wa.name='Rippling water';
+  solid.name='Sakuramori · terrain';gl.name='Windows';wa.name='Rippling water';
   world.add(solid,gl,wa);mergedLayers=[solid,gl];setMesh(renderMode);
 }
 function generateWorld(seed){
@@ -3887,7 +3892,7 @@ function safeOrbit(){
 }
 $('rotBtn').onclick=()=>{resetTravel();const on=!orbitOn;endTour();exitRail();flight=null;ride=false;manual=true;highlight('');if(on){pause(false);safeOrbit();}orbit(on);};
 $('photo').onclick=()=>{
-  composer.render();renderer.domElement.toBlob(b=>saveBlob(b,'Hanami-'+stopName+'-'+lightMode+'.png'),'image/png');
+  composer.render();renderer.domElement.toBlob(b=>saveBlob(b,'Sakuramori-'+stopName+'-'+lightMode+'.png'),'image/png');
 };
 function work(btn,label,fn){
   const old=btn.textContent;btn.disabled=true;btn.textContent=label;
@@ -3896,7 +3901,7 @@ function work(btn,label,fn){
 $('newBtn').onclick=e=>work(e.currentTarget,'Planting…',()=>{resetTravel();customView();buildWorld(Math.floor(Math.random()*1e9));toast('A fresh planting · '+activeSeed);});
 $('export').onclick=e=>work(e.currentTarget,'Packing…',()=>{
   const blob=new Blob([JSON.stringify(snapshot())],{type:'application/json'});
-  saveBlob(blob,'Hanami-'+activeSeed+'.3d.json');toast('Three.js scene · '+(blob.size/1e6).toFixed(1)+' MB');
+  saveBlob(blob,'Sakuramori-'+activeSeed+'.3d.json');toast('Three.js scene · '+(blob.size/1e6).toFixed(1)+' MB');
 });
 document.addEventListener('click',e=>{if(e.detail>0)e.target.closest?.('button')?.blur();});
 addEventListener('keydown',e=>{
@@ -3985,7 +3990,7 @@ function board(){
   resetTravel();explorePanel(false);
   exitRail();endTour();orbit(false);popup(false);atlas(false);ride=false;onRail=true;railReady=false;manual=true;
   highlight('');pause(false);stopName='express';routeTime=0;panel.classList.add('rolling');flag($('railBtn'),true);
-  $('railStatus').hidden=false;$('stopRail').focus({preventScroll:true});$('railPhase').textContent='Hanami';$('progress').style.width='0%';
+  $('railStatus').hidden=false;$('stopRail').focus({preventScroll:true});$('railPhase').textContent='Sakuramori';$('progress').style.width='0%';
   startEastJourney();tickEastLife(0,0);
   if(eastRidePose(rideEye,rideLook)){
     const v=focusV.subVectors(rideEye,rideLook),d=v.length();
@@ -3999,7 +4004,7 @@ function trackTrain(elapsed){
   if(!paused&&railReady)routeTime+=elapsed;
   railReady=true;
   $('progress').style.width=Math.min(100,routeTime*2.5)+'%';
-  $('railPhase').textContent=routeTime<13?'Hanami':routeTime<24?'Kurobe Gorge':'Aoi Central';
+  $('railPhase').textContent=routeTime<13?'Sakuramori':routeTime<24?'Kurobe Gorge':'Aoi Central';
   if(eastRidePose(rideEye,rideLook)&&routeTime<40.1){
     // Draw back over the high bridge before the skyline is revealed.
     // The same running train remains in frame; there is no second scene.
@@ -6453,7 +6458,7 @@ function tickWestLife(dt){if(westMillRotor)westMillRotor.rotation.z-=dt*.39;}
 
 /* East shore · snow line to city lights. A reversible high-speed service links
    the tea terraces, Electric Avenue, the grand terminus and the bayside fair. */
-const HanamiEast=(()=>{
+const SakuramoriEast=(()=>{
   const tau=Math.PI*2,E=[-1,1],sat=x=>Math.max(0,Math.min(1,x)),sin=Math.sin,cos=Math.cos,
     red=0xce362b,verm=0xe75429,ivory=0xffedc8,white=0xfff9e8,teal=0x138986,ink=0x222739,
     iron=0x44576b,pink=0xf35796,gold=0xfec64f,amber=0xffad52,plum=0x834e8e,lime=0x9fca65,
@@ -7167,11 +7172,11 @@ const HanamiEast=(()=>{
   }
   return {build,moving,tick,go,ride};
 })();
-function buildEast(seed){HanamiEast.build(seed);}
-function buildEastLife(){HanamiEast.moving();}
-function tickEastLife(dt,elapsed=dt){HanamiEast.tick(dt,elapsed);}
-function startEastJourney(){return HanamiEast.go();}
-function eastRidePose(pos,target){return HanamiEast.ride(pos,target);}
+function buildEast(seed){SakuramoriEast.build(seed);}
+function buildEastLife(){SakuramoriEast.moving();}
+function tickEastLife(dt,elapsed=dt){SakuramoriEast.tick(dt,elapsed);}
+function startEastJourney(){return SakuramoriEast.go();}
+function eastRidePose(pos,target){return SakuramoriEast.ride(pos,target);}
 
 /* TIDE GATE / LIGHT ISLE · A coastal shrine and a luminous rocky cape.
    Shrine roofs flank a vermilion overwater passage to the six-legged gate.
@@ -8919,7 +8924,7 @@ function focusLens(fov){
 }
 
 /* ====================== THE OUTER PROVINCES ======================
-   Rural coordinates never go into Hanami's packed, finite voxel keys.
+   Rural coordinates never go into Sakuramori's packed, finite voxel keys.
    The same seed and pair of signed province indices define a whole valley.
    A local origin on each mesh keeps vertices small even on long trips. */
 const wild=(()=>{
@@ -9594,7 +9599,7 @@ const wild=(()=>{
       const r=mulberry32(mix(round(x*2),round(z*2),c.seed)),pine=!flower&&(ice||t===1||r()<.43);
       const bark=0x4f3037,h=(pine?7.9:5.5)*s;
       piece(x,y+h*.5,z,1.16*s,h,1.16*s,bark);
-      // Cherry and lacquer ramps from the local Hanami Afterglow garden.
+      // Cherry and lacquer ramps from the local Sakuramori Afterglow garden.
       const colors=flower?(r()<.44?[0x994772,0xc45180,0xe56c95,0xfe8eaa,0xffadc4,0xffcfda]:
         [0xbb4979,0xdc5d8b,0xf485a8,0xffa2bf,0xffc3cf,0xffd8db]):pine?[0x143b36,0x175440,0x246749,0x318355]:
         [0x20553c,0x387a41,0x5c953d,0x86ac3c];
@@ -11149,7 +11154,7 @@ function drawDirectory(){
   document.querySelectorAll('[data-book]').forEach(b=>flag(b,b.dataset.book===bookPage));
   const pos=journey.mode==='orbit'?controls.target:camera.position;
   const c=wild.province(pos.x,pos.z);
-  const loc=c?c.name+' · '+c.i+', '+c.j:'Hanami & Aoi Bay';
+  const loc=c?c.name+' · '+c.i+', '+c.j:'Sakuramori & Aoi Bay';
   $('guideStatus').textContent=privateOnly?'Changes last this session only':loc+'   /   '+hourString(dayClock.minutes)+'   /   '+dayClock.weather;
   if(bookPage==='lands'){
     const head=guideEl(content,'div','','localHead');
@@ -11191,7 +11196,7 @@ function drawDirectory(){
         guideButton(row,v.name+' · '+v.i+', '+v.j,()=>wild.go(v.i,v.j));
       }
     }
-    guideButton(content,'Return to Hanami',()=>{closeDirectory();visit('vista',true);});
+    guideButton(content,'Return to Sakuramori',()=>{closeDirectory();visit('vista',true);});
   }else{
     const saved=bookPage==='saved';
     guideEl(content,'p',saved?'Choose Follow to return to a resident’s valley.':'Follow someone through their day. Use the star to remember them across visits.');
@@ -11904,13 +11909,13 @@ function renderThread(){
   if(stage===1)present('Indigo wings','A brush and a jar of indigo sit by the window. Paint a heron and send the lantern to Aoi Central.','Paint & send',()=>{
     if(!inStudio()){findChapter();return;}advance(2);findChapter();
   },findChapter);
-  if(stage===2)present('The return train','Follow the lantern across Kurobe Gorge. Choose Ride to see the line from the front of the train.','Skip to Hanami',()=>{arriveHanami(true);},findChapter);
+  if(stage===2)present('The return train','Follow the lantern across Kurobe Gorge. Choose Ride to see the line from the front of the train.','Skip to Sakuramori',()=>{arriveSakuramori(true);},findChapter);
   if(stage===3)present('The florist','Hana is carrying your lantern across the garden bridge. Follow her to the market stalls.','Meet at market',meetHana,findChapter);
   if(stage===4)present('Market dusk','The vendor has left a hook above the lane. Light the lantern for the evening crowd.','Hang the lantern',()=>{
     if(Math.hypot(camera.position.x-24,camera.position.z-106)>20){findChapter();return;}
     ledger.lantern=true;advance(5);stamp(10);storeJournal();findChapter();
   },findChapter);
-  if(stage===5)present('One light in Hanami','Your blue heron will be here when you return. The first fireworks are about to rise over the harbor.','See fireworks',()=>{
+  if(stage===5)present('One light in Sakuramori','Your blue heron will be here when you return. The first fireworks are about to rise over the harbor.','See fireworks',()=>{
     foldStory();visit('festival',true);clockAt(1215);pause(false);
   },findChapter);
 }
@@ -11942,7 +11947,7 @@ function findChapter(){
   }
   tickCamera(0,0);wild.update();renderThread();dirty=5;
 }
-function arriveHanami(force=false){
+function arriveSakuramori(force=false){
   const following=journey.subject?.kind==='express';
   if(following)startTravel('fly');
   expressCargo=false;cargoRun=0;
@@ -11965,7 +11970,7 @@ function animateThread(){
   }else if(n===2&&expressCargo){
     const b=watchTrain.body;
     putLantern(b.x,22.57,b.z+14,1.26,1.57);
-    if(cargoRun>=27)arriveHanami();
+    if(cargoRun>=27)arriveSakuramori();
   }else if(n===3||n===4){
     const hana=people.get('city-0'),v=hana.body;
     putLantern(v.x+.93*Math.cos(hana.angle),v.y+1.59,v.z-.93*Math.sin(hana.angle),.66,hana.angle);
@@ -12064,7 +12069,7 @@ function drawRoute(){
 }
 $('writeRoute').onclick=()=>{
   if(!shelf.length){$('routeNote').textContent='Save a view to start a route.';return;}
-  saveBlob(new Blob([packRoute()],{type:'application/json'}),'Hanami-route.json');
+  saveBlob(new Blob([packRoute()],{type:'application/json'}),'Sakuramori-route.json');
   $('routeNote').textContent='Exported '+Math.min(40,shelf.length)+' stops, oldest first.';
 };
 $('readRoute').onclick=()=>$('routeFile').click();
@@ -12075,7 +12080,7 @@ $('routeFile').onchange=async e=>{
     if(file.size>196608)throw Error('Large file');
     routeList=unpackRoute(await file.text());legIndex=-1;drawRoute();
     $('routeNote').textContent='Choose a stop below. Save any view to keep it.';
-  }catch{$('routeNote').textContent='Choose a Hanami route with 1 to 40 stops.';}
+  }catch{$('routeNote').textContent='Choose a Sakuramori route with 1 to 40 stops.';}
 };
 
 /* ====================== EYE LEVEL ======================
@@ -12289,12 +12294,12 @@ const homelands=[
 ];
 const atlasPoint=()=>journey.mode==='orbit'?controls.target:camera.position;
 function nearestCity(x,z){
-  let best=Infinity,which='Hanami';
+  let best=Infinity,which='Sakuramori';
   for(const [name,a,b] of homelands){
     const d=(x-a)**2+(z-b)**2;
     if(d<best){best=d;which=name;}
   }
-  return best<12996?which:z< -320?'Aoi Bay':z< -140?'Kurobe Gorge':x>315?'East Commons':'Hanami';
+  return best<12996?which:z< -320?'Aoi Bay':z< -140?'Kurobe Gorge':x>315?'East Commons':'Sakuramori';
 }
 function whereAt(x,z){
   const c=wild.province(x,z);
@@ -12335,7 +12340,7 @@ function loadRoutes(){
   }
   for(const r of viewMap.routes)if(r)add(...passages[r.n],()=>openWalk(r));
   add('Bamboo fox','狐','#bb5124','Follow the fox',()=>$('findFox').click());
-  add('Pagoda garden','桜','#a85571','Back to Hanami',()=>{trailMap.close();visit('garden',true);startTravel('walk');});
+  add('Pagoda garden','桜','#a85571','Back to Sakuramori',()=>{trailMap.close();visit('garden',true);startTravel('walk');});
   add('Plum walk','梅','#ad4469','Umehara',()=>{
     trailMap.close();wild.go(-1,1,'walk');
     const c=wild.describe(-1,1);walkFrom(c.x,6,c.z+6,0,.27);
@@ -12611,7 +12616,7 @@ function lanternPools(p){
   while(n<6)sources[n++].set(0,0,0,0);
 }
 
-// Adapted from the Khronos Fox sample. CC-BY 4.0 Model by PixelMannen https://opengameart.org/content/fox-and-shiba and @tomkranis https://sketchfab.com/3d-models/low-poly-fox-by-pixelmannen-animated-371dea88d7e04a76af5763f2a36866bc and @AsoboStudio with @scurest https://github.com/KhronosGroup/glTF-Sample-Models/pull/150#issuecomment-406300118 License https://creativecommons.org/licenses/by/4.0/ . Voxel resampling, palette grading and compressed walk clip for Hanami.
+// Adapted from the Khronos Fox sample. CC-BY 4.0 Model by PixelMannen https://opengameart.org/content/fox-and-shiba and @tomkranis https://sketchfab.com/3d-models/low-poly-fox-by-pixelmannen-animated-371dea88d7e04a76af5763f2a36866bc and @AsoboStudio with @scurest https://github.com/KhronosGroup/glTF-Sample-Models/pull/150#issuecomment-406300118 License https://creativecommons.org/licenses/by/4.0/ . Voxel resampling, palette grading and compressed walk clip for Sakuramori.
 const foxShape=unpackFox("AAj5//ryAgAH+f/68gIAB/r/+vICAAf7//ryAgAG+//68gIABvz/+vICAQkK//ryBgEJCf/68gYACQr/+vIGAAkJ//ryBgAKDKiHKQYACgv/+vIGAQoL//ryBgEKCtuHKQYACQv/+vIGAQkL//ryBgEKCf/68gYCCgn/+vIGAgoI//ryBgIKB9uHKQYCCQj/+vIGAQkI//ryBgEFBNuHKQoCDgnbhykGAg0J24cpBgIMCduHKQYBDAnbhykGAQ0J24cpBgAJDLazrgYACQj/+vIGAAgI//ryBgEH+tuHKQIBB/nbhykCAQj524cpAgAG/v/68gMBBv7/+vIDAQb924cpAgAG/f/68gIBBfrbhykRAQb624cpEQEF+9uHKREBBvv/+vICAQf7//ryAgEEA1M0EAsBBQPtwI0KAAUD//ryCgED8f/68g8AA/H/+vIPAAPy//ryDwAD8//68g8AA/TbhykPAQPy//ryDwED8//68g8BA/TbhykPAQTx//ryDwEE8v/68g8ABPH/+vIPAATy//ryDwEF89uHKQ8BBfL/+vIPAAXy//ryDwAF8//68g8ABvP/+vIPAAb0//ryDwAH9NuHKQ4BBPPbhykPAQYC24cpCgEGAf/68goBBgD/+vIDAQb///ryAwIG/tuHKQMBBwX/+vIKAQYF24cpCgEGBP/68goABgT/+vIHAAYF//ryBAIJBtuHKQUBCAb/+vIFAQkG//ryBQEHBv/68gUABgP/+vIEAALx//ryDwAC8v/68g8AAvP/+vIPAAgG//ryBQAHBv/68gUABwX/+vIE/wkJ//ryBv8JCv/68gb/Cgv/+vIG/woK//ryBv8JC//68gb+Cgn/+vIG/woJ//ryBv4KB9uHKQb+Cgj/+vIG/gkI//ryBv8JCP/68gb/BQTbhykH/gwJ24cpBv4NCduHKQb+DgnbhykG/wwJ24cpBv8NCduHKQb/B/rflUIC/wf524cpAv8I+duHKQL/Bv7/+vID/wb924cpAv8G+tuHKRX/BfrbhykV/wb7//ryAv8F+9uHKRX/B/v/+vIC/wUD//ryB/8EA1M0EAj/A/H/+vIP/wPy//ryD/8D8//68g//A/TbhykP/wTy//ryD/8E8f/68g//BfPbhykP/wXy//ryD/8E89uHKQ/+Bv7bhykD/wb///ryA/8GAP/68gP/BgH/+vIH/wYC24cpB/8GBP/68gf/BgXbhykH/wcF//ryB/8IBv/68gX+CQbbhykF/wkG//ryBf8HBv/68gX+Bv3bhykU/gf924cpAv4H/tuHKQMABv//+vIDAAYA//ryAwAGAf/68gQABgL/+vIEAgf+24cpAwIH/duHKQICBv3bhykQ/wkH//ryBv8IB//68gX+CQf/+vIGAAgH//ryBgAJB//68gYBCQf/+vIGAgkH//ryBgEIB//68gUABvjbhykOAQb424cpDgEH+NuHKQ0CBv/bhykDAgYC24cpCgIGAduHKQoCBgDbhykDAgf/24cpAwEL/tuHKQMAC/7bhykDAAv924cpAwEL/duHKQIBC/zbhykCAgr824cpAgEK/NuHKQIBCv3bhykCAQn524cpAgIJ+duHKQICCvnbhykCAgn624cpAgIJ+9uHKQICCfzbhykCAgr724cpAgII+duHKQICBQLbhykKAQUC24cpCgANBtuHKQUADAXbhykFAAwE24cpBAEMBduHKQUBDATbhykEAQsE24cpBAELBduHKQUCCwTbhykEAQwG24cpBQILBduHKQUBCwbbhykFAgoE24cpBAIKBduHKQUCCQTbhykEAQ0H24cpBgEMB9uHKQYCDAbbhykFAgwH24cpBgILBtuHKQUCCwfbhykGAgwI24cpBgILCNuHKQYADAnbhykGAA0J24cpBgANCNuHKQYADQfbhykGAQ0I24cpBgAMBtuHKQUBCwrbhykGAQsJ24cpBgILCduHKQYCDQjbhykGAQwI24cpBgALCtuHKQYBDArbhykGAAsL24cpBgIOCNuHKQYCB/zbhykCAgj824cpAgEE9tuHKQ4BBPfbhykOAQX324cpDgAF99uHKQ4ABfjbhykOAQX424cpDgAMCtuHKQYADAPbhykEAAsC24cpBAALAduHKQQACwPbhykEAQsC24cpBAELAduHKQQBCgLbhykEAQoB24cpBAIKAtuHKQQCCgHbhykEAgr624cpAgEK+tuHKQIBCvvbhykCAQv724cpAgEL+tuHKQIAC/vbhykCAAv824cpAgAK+duHKQIBCvnbhykCAAv524cpAgIF+9uHKRECBvvbhykQAgf724cpEAII+9uHKQICB/rbhykCAgj624cpAgIF+tuHKRECBvrbhykRAgf524cpAgEG+duHKRECA/lTNBARAQP5UzQQEQED+tuHKREBBPvbhykRAQX824cpEQEE+tuHKREBBf3bhykRAQT8UzQQEQEE+duHKRECBfzbhykRAgX924cpEQIE+1M0EBECBvzbhykRAgMDUzQQCwIEA9uHKQsCBQPbhykKAgQCUzQQCgEDA1M0EAsBBALbhykL/gUE24cpB/4GBNuHKQf+BwTbhykH/gcF24cpBwEI99uHKQ4BCPjbhykCAQn424cpAgEJ99uHKQ0ACfjbhykNAAn324cpDgEH99uHKQ4BBvfbhykOAQX224cpDgIE9tuHKQ7/CPfbhykO/wj424cpAv8J+NuHKQL/CfnbhykC/wf424cpDQEE9NuHKQ8BBPXbhykPAQX124cpDwEF9NuHKQ8BBvXbhykOAAP124cpDwAD9tuHKQ8ABPbbhykOAQP124cpDwED9tuHKQ8BBvTbhykPAQf024cpDgEG89uHKQ8BCwPbhykEAgoG24cpBQIHAduHKQoCBwDbhykDAgj/24cpAwII/tuHKQMACfnbhykCAAr424cpAgIKA9uHKQQCCwPbhykEAAv624cpAgIK/duHKQICCv7bhykDAQr+24cpAwIEBFM0EAsBB/XbhykOAQf224cpDgEI9tuHKQ4ACPfbhykOAAj224cpDgAE99uHKQ4AB/XbhykOAAj124cpDv8G+NuHKQ7+Bv/bhykD/gf/24cpA/4GANuHKQP+BgHbhykH/gYC24cpB/8L/tuHKQP/C/3bhykC/wr924cpAv8L/NuHKQL/CvzbhykC/gr824cpAv4HA9uHKQf+CATbhykH/ggD24cpBP4JBNuHKQT+CQPbhykE/ggF24cpB/4J+duHKQL+CvnbhykC/gn824cpAv4J+9uHKQL+CfrbhykC/gr724cpAv4I+duHKQL+BQLbhykH/wUC24cpB/8LBNuHKQT/DATbhykE/wwF24cpBf8LBduHKQX+CwTbhykE/gsF24cpBf8MBtuHKQX/CwbbhykF/goE24cpBP4KBduHKQX/DAfbhykG/w0H24cpBv4MBtuHKQX+CwbbhykF/gwH24cpBv4LB9uHKQYCCQXbhykEAggE24cpCgIIBduHKQoCBwXbhykKAggG24cpBf4LCNuHKQb+DAjbhykG/w0I24cpBv4LCduHKQb/CwnbhykG/wsK24cpBv4NCNuHKQb/DAjbhykG/wwK24cpBv4OCNuHKQb+B/zbhykC/gj824cpAv8F99uHKQ7/BPfbhykO/wT224cpDv8F+NuHKQ7/CwHbhykE/wsC24cpBP8KAduHKQT/CgLbhykE/goB24cpBP4KAtuHKQT+CvrbhykC/wr624cpAv8K+9uHKQL/C/vbhykC/wv624cpAv8K+duHKQL+B/vbhykU/gb724cpFP4F+9uHKRX+CPvbhykC/gj624cpAv4H+tuHKQL+BvrbhykV/gX624cpFf4H+duHKQL/BvnbhykV/gP5UzQQFf8D+VM0EBX/BfzbhykV/wT724cpFf8D+tuHKRX/BPrbhykV/wX924cpFf8E/NuHKRX/BPnbhykV/gX824cpFf4F/duHKRX+BPtTNBAV/gb824cpFf4FA9uHKQf+BAPbhykI/gMDUzQQCP4EAlM0EAf/BALbhykI/wMDUzQQCP8H9tuHKQ7/B/XbhykO/wb124cpDv8I9tuHKQ7/CffbhykN/wb324cpDv8F9tuHKQ7+BPbbhykO/wf324cpDgEG9tuHKQ7/BPXbhykP/wT024cpD/8F9duHKQ//BfTbhykP/wP224cpD/8D9duHKQ//BvTbhykP/wf024cpDv8G89uHKQ//CwPbhykE/goG24cpBf4I/tuHKQP+CP/bhykD/gcA24cpA/4HAduHKQf+CgPbhykE/gsD24cpBP4K/tuHKQP+Cv3bhykC/wr+24cpA/4EBJddHAj/BvbbhykOAAX724cpAgEG/NuHKQL+Cf7bhykD/gn/24cpA/4K/9uHKQP+CQDbhykE/goA24cpBP4JAduHKQT+CQLbhykEAgn+24cpAwIJ/9uHKQMCCADbhykDAgcC24cpCgIIAtuHKQQCCQLbhykEAggB24cpBAIJAduHKQQCCQDbhykE/gYD24cpB/4HAtuHKQf+CADbhykD/ggC24cpBP4IAduHKQQCCgDbhykEAgr/24cpAwIFBNuHKQoCBgTbhykKAgcE24cpCgIHA9uHKQoCBgPbhykKAgkD24cpBAIIA9uHKQoBBfmXXRwRAgT5UzQQEQIE+lM0EBH+BPrbhykV/gT524cpFf8F+ZddHBX+A/pTNBAVAgP6UzQQEf8G/NuHKQL/C//bhykDAAv/24cpA/8LANuHKQQACwDbhykEAQv/24cpAwELANuHKQQBCv/bhykDAQoA24cpBAIJ/duHKQMCCP3bhykD/gn924cpA/4I/duHKQP/CgDbhykE/wr/24cpA/4IBtuHKQX+CQXbhykEAQgF24cpCv8IBduHKQcBA/tTNBARAQH6UzQQEwEC+lM0EBIBAvlTNBASAgH6UzQQEwIC+lM0EBICAPpTNBATAQD6UzQQEwEB+VM0EBMCAvlTNBASAQD7UzQQEwIB+1M0EBMCAPtTNBATAQH7UzQQEwEBA1M0EAwBAgNTNBALAgIDUzQQCwEBBFM0EAwBAgRTNBALAQMEUzQQCwEAA1M0EAwBAARTNBAMAgAEUzQQDAIAA1M0EAwCAQNTNBAMAgMEUzQQCwEEBFM0EAv/A/tTNBAV/wL5UzQQFv8C+lM0EBb/AfpTNBAX/gL6UzQQFv4B+lM0EBf+APpTNBAX/wD6UzQQF/8B+VM0EBf+AvlTNBAW/wD7UzQQF/4B+1M0EBf+APtTNBAX/wH7UzQQF/4CA1M0EAj/AgNTNBAI/wEDUzQQCf8DBFM0EAj/AgRTNBAI/wEEUzQQCf4BA1M0EAn/AANTNBAJ/wAEUzQQCf4AA1M0EAn+AARTNBAJ/gMEUzQQCP8EBFM0EAg="),foxBones=unpackFox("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");
 function unpackFox(data){return Uint8Array.from(atob(data),ch=>ch.charCodeAt(0));}
 const redFox=new THREE.InstancedMesh(boxGeo,figureMaterial,foxShape.length/7);
@@ -12689,7 +12694,7 @@ $('findFox').onclick=()=>{
   }
 };
 
-/* KILN LANE • a working pottery quarter beyond Hanami’s east road.
+/* KILN LANE • a working pottery quarter beyond Sakuramori’s east road.
    The bounding mask is intentionally outside the original 420×420 board.
    All work stays in the original solid, window and thin-detail batches. */
 function buildKilnLane(seed){
@@ -12834,7 +12839,7 @@ function buildKilnLane(seed){
 /* COMMONS WORLD DATA START */
 /* EAST COMMONS ATLAS · ADDITIVE CITY MODEL */
 const commonsZones=[
- {id:'Hanami',a:263,b:702,c:-157,d:262,
+ {id:'Sakuramori',a:263,b:702,c:-157,d:262,
   joins:[-105,0,210],spans:[334,413,514,619]},
  {id:'Aoi',a:315,b:680,c:-558,d:-337,
   joins:[-520,-437],spans:[374,464,589,652]}
@@ -12850,7 +12855,7 @@ function commonsInside(q,x,z){
  if(chamfer>11)return false;
  const outer=Math.round(6+6*Math.sin((z-q.c)*.051)+4*Math.cos((z-q.c)*.017));
  if(x>q.b-Math.max(2,outer))return false;
- if(q.id==='Hanami'&&x<=303&&z>=98&&z<=150&&Math.max(0,x-298)+Math.max(0,102-z,z-146)<=5)return false;
+ if(q.id==='Sakuramori'&&x<=303&&z>=98&&z<=150&&Math.max(0,x-298)+Math.max(0,102-z,z-146)<=5)return false;
  return true;
 }
 
@@ -12972,14 +12977,14 @@ function buildCommons(seed){
  commonsPlan=commonsBlueprint();
  try{
   for(const frame of commonsPlan){
-   rand=mulberry32(seed^(frame.q.id==='Hanami'?0x4e514ad5:0x4f2c1b83));
+   rand=mulberry32(seed^(frame.q.id==='Sakuramori'?0x4e514ad5:0x4f2c1b83));
    plantCommons(frame);
   }
  } finally {rand=saved;}
 }
 
 function plantCommons({q,index,get,types,anchor,lots,paths,banks,squares,precinct,stalls,chimneys}){
- const east=q.id==='Hanami',{a,b,c,d,spans}=q;
+ const east=q.id==='Sakuramori',{a,b,c,d,spans}=q;
  const {min,max,round,abs,hypot,sin,cos,floor,PI}=Math;
  const cream=0xffefd0,white=0xfff8e9,gold=0xffbd42,red=0xe23523,ox=0x99201f,
    ink=0x203044,oak=0x87432a,bark=0x51281e,teal=0x157771,amber=0xffc474;
@@ -13428,7 +13433,7 @@ function plantCommons({q,index,get,types,anchor,lots,paths,banks,squares,precinc
   }
   chidori(x,15,cz+12,4,false,1);
  }
- // The two streets meet at a summer drum stage in Hanami. At Aoi the
+ // The two streets meet at a summer drum stage in Sakuramori. At Aoi the
  // same road runs straight through the stalls and out over the water.
  function garland(x,z,X,Z,...args){
   groundPlan(x,z,0,0,true);
@@ -13890,7 +13895,7 @@ function plantCommons({q,index,get,types,anchor,lots,paths,banks,squares,precinc
   }
  }
 
- // A water gate faces the island in Hanami and the red walk in Aoi.
+ // A water gate faces the island in Sakuramori and the red walk in Aoi.
  const [gx,gz]=east?[480,176]:[606,-363];
  for(const t of both){
   const x=gx+t*5;
